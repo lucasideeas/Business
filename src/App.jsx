@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Dashboard from './components/Dashboard'
 import CRM from './components/CRM'
 import Finanzas from './components/Finanzas'
+import POS from './components/POS'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { sampleClientes, sampleIngresos, sampleGastos } from './data/sampleData'
 
@@ -33,6 +34,15 @@ const NAV_ITEMS = [
       </svg>
     ),
   },
+  {
+    id: 'pos',
+    label: 'Punto de Venta',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg>
+    ),
+  },
 ]
 
 function App() {
@@ -51,6 +61,8 @@ function App() {
         return <CRM clientes={clientes} setClientes={setClientes} ingresos={ingresos} />
       case 'finanzas':
         return <Finanzas ingresos={ingresos} setIngresos={setIngresos} gastos={gastos} setGastos={setGastos} clientes={clientes} />
+      case 'pos':
+        return <POS clientes={clientes} ingresos={ingresos} setIngresos={setIngresos} />
       default:
         return null
     }
@@ -121,6 +133,7 @@ function App() {
               {activeModule === 'dashboard' && 'Vista general del negocio'}
               {activeModule === 'crm' && 'Gestión de prospectos y clientes'}
               {activeModule === 'finanzas' && 'Control de ingresos y gastos'}
+              {activeModule === 'pos' && 'Ventas rápidas integradas con Finanzas y CRM'}
             </p>
           </div>
           <div className="flex items-center gap-2">
